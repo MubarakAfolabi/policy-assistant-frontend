@@ -8,7 +8,7 @@ export default function Library({ document }: Props) {
   return (
     <li>
       <p className="text-lg">{document.title}</p>
-      <p className="text-muted">{document.organization}</p>
+      <p className="text-muted text-sm">{document.organization}</p>
     </li>
   );
 }
