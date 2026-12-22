@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
+import Sidebar from "@/component/ui/sidebar/Sidebar";
 
 const figtree = Figtree({
   variable: "--font-figtree",
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${figtree.variable} ${sourceSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <Sidebar />
+      </body>
     </html>
   );
 }
