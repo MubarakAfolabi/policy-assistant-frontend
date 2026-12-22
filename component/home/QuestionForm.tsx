@@ -1,6 +1,10 @@
 "use client";
 
+import { useQuestionStore } from "@/stores/useQuestionStore";
+
 export default function QuestionForm() {
+  const { question, setQuestion } = useQuestionStore();
+
   const onSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
   };
@@ -16,6 +20,8 @@ export default function QuestionForm() {
         type="text"
         placeholder="Ask a question"
         className="flex-1 text-lg outline-none"
+        value={question}
+        onChange={(e) => setQuestion(e.target.value)}
       />
       <button
         type="submit"

@@ -1,25 +1,7 @@
 import QuestionCard from "@/component/home/QuestionCard";
 import QuestionForm from "@/component/home/QuestionForm";
 import Header from "@/component/layout/Header";
-
-const questionsArr = [
-  {
-    category: "Leave",
-    question: "How many days of annual leave do I get?",
-  },
-  {
-    category: "Sickness",
-    question: "When do I need a medical certificate?",
-  },
-  {
-    category: "Notice",
-    question: "What notice applies during probation?",
-  },
-  {
-    category: "Family",
-    question: "How long is maternity leave?",
-  },
-];
+import { questionsArr } from "@/data/questions";
 
 export default function Home() {
   return (

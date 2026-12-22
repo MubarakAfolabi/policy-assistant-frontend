@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Figtree, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
-import Sidebar from "@/component/ui/sidebar/Sidebar";
+import Sidebar from "@/component/layout/sidebar/Sidebar";
 
 const figtree = Figtree({
   variable: "--font-figtree",
