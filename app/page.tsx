@@ -1,3 +1,9 @@
+import Header from "@/component/layout/Header";
+
 export default function Home() {
-  return <div>hello world</div>;
+  return (
+    <div className="p-4">
+      <Header />
+    </div>
+  );
 }
