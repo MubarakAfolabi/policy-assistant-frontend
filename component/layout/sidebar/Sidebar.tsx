@@ -92,7 +92,7 @@ export default function Sidebar() {
           <UploadNotice />
 
           <p className="text-center text-sm text-muted">
-            Only you see it. Deleted after 24 hours.
+            Other visitors can't see it. Deleted after 24 hours. Don't upload confidential files.
           </p>
         </div>
       </div>

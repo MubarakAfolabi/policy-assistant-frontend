@@ -7,7 +7,10 @@ export default function DocumentUpload() {
       <div className="flex justify-between gap-4">
         <div>
           <div>Try your own policy</div>
-          <p>One PDF, MD or TXT file. Do not upload confidential documents.</p>
+          <p>
+            One PDF, MD or TXT file. Its text is sent to third-party AI services,
+            so do not upload confidential documents.
+          </p>
         </div>
         <UploadButton className="bg-surface border border-line font-semibold py-2 px-4 rounded-lg cursor-pointer shrink-0">
           Choose file
