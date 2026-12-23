@@ -11,6 +11,7 @@ export default function Header() {
       <h1 className="text-lg font-semibold">Policy Assistant</h1>
       <button
         onClick={toggleSidebar}
+        aria-label="Open menu"
         className="bg-surface border border-line p-1 rounded-md cursor-pointer"
       >
         <Menu />

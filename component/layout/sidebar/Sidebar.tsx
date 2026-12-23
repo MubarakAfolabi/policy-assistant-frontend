@@ -3,11 +3,13 @@
 import { Plus, Upload } from "lucide-react";
 import Library from "./Library";
 import { documents } from "@/data/documents";
+import { useChatStore } from "@/stores/useChatStore";
 import { useSidebarStore } from "@/stores/useSidebarStore";
 
 export default function Sidebar() {
   const isOpen = useSidebarStore((state) => state.isOpen);
   const closeSidebar = useSidebarStore((state) => state.closeSidebar);
+  const reset = useChatStore((state) => state.reset);
 
   return (
     <aside
@@ -24,13 +26,21 @@ export default function Sidebar() {
 
           <button
             onClick={closeSidebar}
+            aria-label="Close menu"
             className="rotate-45 cursor-pointer md:hidden"
           >
             <Plus />
           </button>
         </header>
 
-        <button className="flex items-center justify-center gap-1 border-2 border-line w-full p-3 rounded-md cursor-pointer font-semibold">
+        <button
+          type="button"
+          onClick={() => {
+            reset();
+            closeSidebar();
+          }}
+          className="flex items-center justify-center gap-1 border-2 border-line w-full p-3 rounded-md cursor-pointer font-semibold"
+        >
           <Plus />
           New question
         </button>
