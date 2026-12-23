@@ -1,4 +1,5 @@
 import type { ChatResponse } from "@/types/chat";
+import type { SourceDocument } from "@/types/sourceDocument";
 import { getSessionId } from "./session";
 
 export const API_URL = (
@@ -62,4 +63,79 @@ export async function askQuestion(
   } finally {
     clearTimeout(timer);
   }
+}
+
+// ---- Documents -------------------------------------------------------------------------------
+
+export const MAX_UPLOAD_MB = 5; // keep in step with UPLOAD_MAX_MB on the API
+const UPLOAD_TIMEOUT_MS = 180_000; // every section is embedded locally, so long files take a while
+
+async function readError(res: Response, fallback: string): Promise<string> {
+  try {
+    const body = await res.json();
+    if (typeof body?.error === "string") return body.error;
+  } catch {
+    /* no JSON body */
+  }
+  return fallback;
+}
+
+async function request(
+  path: string,
+  init: RequestInit,
+  fallback: string,
+  timeoutMs = 30_000,
+): Promise<Response> {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+  try {
+    let res: Response;
+    try {
+      res = await fetch(`${API_URL}${path}`, {
+        ...init,
+        headers: { "X-Session-Id": getSessionId(), ...init.headers },
+        signal: controller.signal,
+      });
+    } catch {
+      throw new ApiError(
+        timedOut
+          ? "That took too long. Please try again."
+          : "Can't reach the server. Check your connection and try again.",
+      );
+    }
+    if (!res.ok) throw new ApiError(await readError(res, fallback));
+    return res;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function fetchDocuments(): Promise<SourceDocument[]> {
+  const res = await request("/documents", {}, "Could not load the library.");
+  const body = await res.json();
+  return Array.isArray(body?.documents) ? body.documents : [];
+}
+
+export async function uploadDocument(file: File): Promise<void> {
+  await request(
+    "/upload",
+    {
+      method: "POST",
+      headers: {
+        "X-Filename": encodeURIComponent(file.name),
+        "Content-Type": file.type || "application/octet-stream",
+      },
+      body: file,
+    },
+    "Could not process that file. Please try again.",
+    UPLOAD_TIMEOUT_MS,
+  );
+}
+
+export async function deleteDocument(id: number): Promise<void> {
+  await request(`/documents/${id}`, { method: "DELETE" }, "Could not delete that document.");
 }
