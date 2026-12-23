@@ -15,7 +15,7 @@ export default function Sidebar() {
       ${isOpen ? "visible" : "invisible md:visible"}`}
     >
       <div
-        className={`flex flex-col gap-10 bg-surface h-full w-[70%] max-w-md p-4
+        className={`flex flex-col gap-10 bg-surface h-full w-[70%] max-w-md p-4 md:p-6
         transition-transform duration-300 md:translate-x-0 md:w-72 md:max-w-none md:shrink-0
         ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
       >

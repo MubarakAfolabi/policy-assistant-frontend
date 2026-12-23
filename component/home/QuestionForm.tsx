@@ -11,7 +11,7 @@ export default function QuestionForm() {
 
   return (
     <form
-      className="flex gap-2 border-2 border-ink rounded-2xl p-3"
+      className="flex gap-2 border-2 border-ink rounded-2xl p-3 w-full max-w-3xl mx-auto"
       onSubmit={onSubmit}
     >
       <input
