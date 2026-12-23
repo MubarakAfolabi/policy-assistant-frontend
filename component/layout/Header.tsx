@@ -7,7 +7,7 @@ export default function Header() {
   const toggleSidebar = useSidebarStore((state) => state.toggleSidebar);
 
   return (
-    <header className="flex items-center justify-between">
+    <header className="md:hidden flex items-center justify-between">
       <h1 className="text-lg font-semibold">Policy Assistant</h1>
       <button
         onClick={toggleSidebar}

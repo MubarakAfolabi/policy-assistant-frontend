@@ -26,8 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${figtree.variable} ${sourceSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        {children}
-        <Sidebar />
+        <div className="flex min-h-dvh">
+          <Sidebar />
+          <main className="flex-1 min-w-0">{children}</main>
+        </div>
       </body>
     </html>
   );
