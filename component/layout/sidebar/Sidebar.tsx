@@ -28,11 +28,13 @@ export default function Sidebar() {
     <aside
       className={`fixed inset-0 z-50 flex bg-black/50 md:static md:bg-transparent md:z-auto
       ${isOpen ? "visible" : "invisible md:visible"}`}
+      onClick={closeSidebar}
     >
       <div
         className={`flex flex-col gap-10 bg-surface h-full w-[70%] max-w-md p-4 md:p-6
         transition-transform duration-300 md:translate-x-0 md:w-72 md:max-w-none md:shrink-0
         ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
+        onClick={(e) => e.stopPropagation()}
       >
         <header className="flex justify-between">
           <h1 className="text-lg font-semibold">Policy Assistant</h1>
