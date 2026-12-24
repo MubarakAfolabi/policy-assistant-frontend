@@ -8,10 +8,6 @@ import Header from "@/component/layout/Header";
 import { questionsArr } from "@/data/questions";
 import { useChatStore } from "@/stores/useChatStore";
 
-// One layout, two modes. Before the first question it is the start screen (on large screens the
-// form sits in the middle with example questions). Once a question is asked, the examples go
-// away and the form drops to the bottom. The form stays in the same place in the tree, so it
-// keeps focus and whatever the user has typed.
 export default function HomeView() {
   const started = useChatStore((s) => s.messages.length > 0);
 

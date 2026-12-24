@@ -64,7 +64,11 @@ export default function Sidebar() {
           {loadError ? (
             <div className="text-sm text-warning space-y-1 mt-2">
               <p>{loadError}</p>
-              <button type="button" onClick={() => load()} className="underline cursor-pointer">
+              <button
+                type="button"
+                onClick={() => load()}
+                className="underline cursor-pointer"
+              >
                 Try again
               </button>
             </div>
@@ -92,7 +96,8 @@ export default function Sidebar() {
           <UploadNotice />
 
           <p className="text-center text-sm text-muted">
-            Other visitors can't see it. Deleted after 24 hours. Don't upload confidential files.
+            Other visitors can&apos;t see it. Deleted after 24 hours. Don&apos;t
+            upload confidential files.
           </p>
         </div>
       </div>

@@ -5,7 +5,6 @@ import { useDocumentStore } from "@/stores/useDocumentStore";
 
 type Props = { className: string; children: React.ReactNode };
 
-// A button that opens the file picker and uploads the chosen file.
 export default function UploadButton({ className, children }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const upload = useDocumentStore((s) => s.upload);
@@ -22,7 +21,7 @@ export default function UploadButton({ className, children }: Props) {
         aria-hidden="true"
         onChange={(e) => {
           const file = e.target.files?.[0];
-          e.target.value = ""; // so choosing the same file again still triggers a change
+          e.target.value = "";
           if (file) void upload(file);
         }}
       />
