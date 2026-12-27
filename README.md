@@ -4,8 +4,8 @@ The web app for a RAG assistant that answers questions about a small nonprofit's
 
 > General information from policy documents. Not legal or HR advice. An independent portfolio project.
 
-- **Backend:** [policy-assistant](https://github.com/YOUR-USERNAME/policy-assistant) (Express, Postgres + pgvector)
-- **Live demo:** ADD-LINK-HERE
+- **Backend:** [policy-assistant](https://github.com/MubarakAfolabi/policy-assistant) (Express, Postgres + pgvector)
+- **Live demo:** https://policy-assistant-frontend-roan.vercel.app/
 
 ## Features
 
@@ -28,8 +28,8 @@ npm install
 npm run dev                    # http://localhost:3000
 ```
 
-| Variable | Purpose |
-| --- | --- |
+| Variable              | Purpose                                                                |
+| --------------------- | ---------------------------------------------------------------------- |
 | `NEXT_PUBLIC_API_URL` | Base URL of the API. For production, set it to the deployed API's URL. |
 
 Only this URL is read in the browser. No API keys belong in this repo; they live with the backend.
